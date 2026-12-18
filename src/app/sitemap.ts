@@ -54,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...projectUrls,
     ...supportUrls,
-    ...policyUrls
+    ...policyUrls,
+    ...['privacy', 'data-deletion'].map((page) => ({
+      url: `${baseUrl}/studio/${page}`,
+      lastModified: currentDate.toISOString(),
+      changeFrequency: 'monthly' as ChangeFrequency,
+      priority: 0.5
+    }))
   ];
 } 
