@@ -7,10 +7,10 @@ export const swarmcrushSupport: SupportConfig = {
     //supportEmail: siteConfig.author.social.email,
     legalAddress: {
         company: "OMNIVENTUS SAS",
-        street: "181 Boulevard Macdonald",
+        street: "32 bis rue du Cotentin",
         city: "Paris",
         country: "France",
-        postalCode: "75019"
+        postalCode: "75015"
     },
     contacts: [
         {
