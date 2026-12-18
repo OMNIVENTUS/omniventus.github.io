@@ -149,8 +149,8 @@ export default function PrivacyPolicy() {
                             <p>If you have any questions or concerns about this Privacy Policy or how your data is handled, please contact us at:</p>
                             <div className="pl-4">
                                 <p>OMNIVENTUS SAS</p>
-                                <p>181 Boulevard Macdonald</p>
-                                <p>Paris, France</p>
+                                <p>32 bis rue du Cotentin</p>
+                                <p>75015 Paris, France</p>
                                 <p>Email:{' '}
                                     <a href={`mailto:${siteConfig.author.social.email}`} className="text-blue-400 hover:text-blue-300">
                                         {siteConfig.author.social.email}
