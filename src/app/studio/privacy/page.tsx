@@ -26,7 +26,7 @@ const fr = (
         <Section title="2. Données traitées">
             <ul className={list}>
                 <li>Les identifiants et noms des pages et comptes que la marque connecte.</li>
-                <li>Les jetons d&apos;accès délivrés par Meta et LinkedIn lors de l&apos;autorisation.</li>
+                <li>Les jetons d&apos;accès délivrés par Meta, LinkedIn et Google lors de l&apos;autorisation.</li>
                 <li>Les contenus que nous publions : médias, légendes, dates de publication.</li>
                 <li>Les liens et identifiants des publications créées.</li>
                 <li>Les statistiques agrégées des pages et des publications (portée, impressions, engagement), si la marque l&apos;active.</li>
@@ -46,16 +46,52 @@ const fr = (
             <p>Ces traitements reposent sur le contrat qui lie Omniventus à la marque.</p>
         </Section>
 
-        <Section title="4. Conservation et sécurité">
-            <ul className={list}>
-                <li>Les jetons d&apos;accès sont conservés dans un coffre de secrets chiffré et ne sont jamais partagés.</li>
-                <li>Les médias déposés pour publication sont supprimés 7 jours après leur publication.</li>
-                <li>
-                    L&apos;historique des publications est conservé pendant la relation avec la marque, puis supprimé au
-                    plus tard 12 mois après sa fin, ou plus tôt sur demande.
-                </li>
-            </ul>
-        </Section>
+        <div id="protection-des-donnees" className="scroll-mt-24">
+            <Section title="4. Protection des données et sécurité">
+                <p>
+                    Les jetons d&apos;autorisation et les données reçues des API, y compris celles de Google, sont traités
+                    comme des données sensibles et protégés ainsi :
+                </p>
+                <ul className={list}>
+                    <li>
+                        <strong>Chiffrement en transit :</strong> les échanges avec les API de Google / YouTube, Meta et
+                        LinkedIn passent par HTTPS (TLS).
+                    </li>
+                    <li>
+                        <strong>Chiffrement au repos :</strong> les jetons Google sont conservés uniquement sur le poste de
+                        l&apos;opérateur d&apos;Omniventus, dont le disque est entièrement chiffré. Ils ne figurent dans
+                        aucune sauvegarde. Les jetons Meta et LinkedIn sont conservés sur ce même poste et, pour les
+                        publications programmées, dans le coffre de secrets chiffré de Cloudflare.
+                    </li>
+                    <li>
+                        <strong>Contrôle d&apos;accès :</strong> seul l&apos;opérateur a accès à ce poste et aux jetons. Les
+                        fichiers de jetons Google sont réservés à son compte, protégé par mot de passe. Les comptes utilisés
+                        pour le service sont protégés par une double authentification.
+                    </li>
+                    <li>
+                        <strong>Accès minimal :</strong> l&apos;outil ne demande que les autorisations nécessaires au
+                        service. Il ne reçoit jamais le mot de passe des comptes connectés.
+                    </li>
+                    <li>
+                        <strong>Incident :</strong> si un jeton est compromis, nous le révoquons dès la découverte,
+                        supprimons les fichiers concernés et prévenons la marque par email sous 72 heures.
+                    </li>
+                </ul>
+                <h4 className="font-bold text-white">Conservation et suppression</h4>
+                <ul className={list}>
+                    <li>
+                        Les jetons Google et les données YouTube sont conservés tant que la marque nous confie sa chaîne,
+                        puis supprimés sous 7 jours après la fin du contrat, le retrait de l&apos;accès ou une demande de
+                        suppression.
+                    </li>
+                    <li>Les médias déposés pour publication sont supprimés 7 jours après leur publication.</li>
+                    <li>
+                        Le reste de l&apos;historique des publications est supprimé au plus tard 12 mois après la fin de la
+                        relation avec la marque, ou plus tôt sur demande.
+                    </li>
+                </ul>
+            </Section>
+        </div>
 
         <Section title="5. Prestataires">
             <p>
@@ -74,8 +110,8 @@ const fr = (
                 </p>
                 <ul className={list}>
                     <li>
-                        <strong>Données Google accédées :</strong> les métadonnées des vidéos et des playlists de la chaîne
-                        YouTube autorisée (identifiants, titres, descriptions, miniatures, statut de visibilité). Aucune
+                        <strong>Données Google accédées :</strong> l&apos;identifiant et le nom de la chaîne YouTube
+                        autorisée, et les métadonnées de ses vidéos et playlists (identifiants, titres, descriptions, miniatures, statut de visibilité). Aucune
                         donnée de visionnage, d&apos;abonnés ni d&apos;analytics n&apos;est consultée. Autorisations
                         demandées : <code>youtube.upload</code> et <code>youtube</code>.
                     </li>
@@ -85,8 +121,9 @@ const fr = (
                         version remplacée est renommée et rangée dans une playlist privée de relecture.
                     </li>
                     <li>
-                        <strong>Stockage :</strong> les jetons d&apos;autorisation Google sont conservés sur le poste de
-                        l&apos;opérateur d&apos;Omniventus et ne sont jamais partagés. Les données Google ne sont ni
+                        <strong>Stockage :</strong> les jetons d&apos;autorisation Google sont conservés sur le poste chiffré
+                        de l&apos;opérateur, ne sont jamais partagés et sont protégés comme décrit à la{' '}
+                        <a href="#protection-des-donnees" className={linkClass}>section 4</a>. Les données Google ne sont ni
                         vendues, ni utilisées pour la publicité, ni utilisées pour entraîner des modèles d&apos;IA.
                     </li>
                     <li>
@@ -151,7 +188,7 @@ const en = (
         <Section title="2. Data we process">
             <ul className={list}>
                 <li>The IDs and names of the Pages and accounts the brand connects.</li>
-                <li>The access tokens issued by Meta and LinkedIn during authorization.</li>
+                <li>The access tokens issued by Meta, LinkedIn and Google during authorization.</li>
                 <li>The content we publish: media, captions, publication dates.</li>
                 <li>The links and IDs of the posts created.</li>
                 <li>Aggregated Page and post statistics (reach, impressions, engagement), if the brand enables them.</li>
@@ -168,16 +205,51 @@ const en = (
             <p>This processing is based on the contract between Omniventus and the brand.</p>
         </Section>
 
-        <Section title="4. Retention and security">
-            <ul className={list}>
-                <li>Access tokens are kept in an encrypted secret store and are never shared.</li>
-                <li>Media uploaded for publication are deleted 7 days after being published.</li>
-                <li>
-                    Publication history is kept for the duration of the relationship with the brand, then deleted no
-                    later than 12 months after it ends, or earlier on request.
-                </li>
-            </ul>
-        </Section>
+        <div id="data-protection" className="scroll-mt-24">
+            <Section title="4. Data protection and security">
+                <p>
+                    Authorization tokens and data received from APIs, including Google user data, are treated as sensitive
+                    data and protected as follows:
+                </p>
+                <ul className={list}>
+                    <li>
+                        <strong>Encryption in transit:</strong> all exchanges with the Google / YouTube, Meta and LinkedIn
+                        APIs use HTTPS (TLS).
+                    </li>
+                    <li>
+                        <strong>Encryption at rest:</strong> Google tokens are stored only on the Omniventus
+                        operator&apos;s workstation, whose disk is fully encrypted. They are not included in any backup.
+                        Meta and LinkedIn tokens are stored on the same workstation and, for scheduled posts, in
+                        Cloudflare&apos;s encrypted secret store.
+                    </li>
+                    <li>
+                        <strong>Access control:</strong> only the operator has access to this workstation and to the tokens.
+                        Google token files are restricted to the operator&apos;s password-protected user account. The
+                        accounts used to run the service are protected by two-factor authentication.
+                    </li>
+                    <li>
+                        <strong>Least privilege:</strong> the tool requests only the permissions the service needs. It never
+                        receives the passwords of connected accounts.
+                    </li>
+                    <li>
+                        <strong>Incident response:</strong> if a token is compromised, we revoke it as soon as we discover
+                        it, delete the affected files and notify the brand by email within 72 hours.
+                    </li>
+                </ul>
+                <h4 className="font-bold text-white">Retention and deletion</h4>
+                <ul className={list}>
+                    <li>
+                        Google tokens and YouTube data are kept for as long as the brand entrusts us with its channel, then
+                        deleted within 7 days of the end of the contract, the revocation of access or a deletion request.
+                    </li>
+                    <li>Media uploaded for publication are deleted 7 days after being published.</li>
+                    <li>
+                        The rest of the publication history is deleted no later than 12 months after the relationship with
+                        the brand ends, or earlier on request.
+                    </li>
+                </ul>
+            </Section>
+        </div>
 
         <Section title="5. Service providers">
             <p>
@@ -194,8 +266,8 @@ const en = (
                 </p>
                 <ul className={list}>
                     <li>
-                        <strong>Google data accessed:</strong> the metadata of the videos and playlists of the authorized
-                        YouTube channel (IDs, titles, descriptions, thumbnails, privacy status). No watch history,
+                        <strong>Google data accessed:</strong> the ID and name of the authorized YouTube channel, and
+                        the metadata of its videos and playlists (IDs, titles, descriptions, thumbnails, privacy status). No watch history,
                         subscriber or analytics data is accessed. Scopes requested: <code>youtube.upload</code> and{' '}
                         <code>youtube</code>.
                     </li>
@@ -205,8 +277,9 @@ const en = (
                         private review playlist.
                     </li>
                     <li>
-                        <strong>Storage:</strong> Google authorization tokens are kept on the Omniventus operator&apos;s
-                        workstation and are never shared. Google data is not sold, not used for advertising and not used to
+                        <strong>Storage:</strong> Google authorization tokens are kept on the operator&apos;s encrypted
+                        workstation, are never shared, and are protected as described in{' '}
+                        <a href="#data-protection" className={linkClass}>section 4</a>. Google data is not sold, not used for advertising and not used to
                         train AI models.
                     </li>
                     <li>

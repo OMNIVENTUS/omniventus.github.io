@@ -4,7 +4,7 @@ import { Logo } from '@/components/Logo';
 import { siteConfig } from '@/config/site-config';
 
 // A mettre a jour avec la politique a chaque changement de la factory (voir PRD AI Marketing Factory, section 9.7).
-export const LAST_UPDATED = { fr: '20 décembre 2026', en: '20 December 2026' };
+export const LAST_UPDATED = { fr: '27 décembre 2026', en: '27 December 2026' };
 
 export const COMPANY = {
     name: 'OMNIVENTUS SAS',

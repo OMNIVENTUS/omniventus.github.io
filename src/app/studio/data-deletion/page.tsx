@@ -26,7 +26,7 @@ const fr = (
                 <li>Écrivez à <Mail /> avec l&apos;objet « Suppression des données Omniventus Studio ».</li>
                 <li>Indiquez la page, le compte ou la chaîne YouTube concernés.</li>
                 <li>
-                    Sous 30 jours, nous supprimons les jetons d&apos;accès (y compris les jetons d&apos;autorisation
+                    Sous 7 jours pour les jetons Google et les données YouTube, et sous 30 jours pour le reste, nous supprimons les jetons d&apos;accès (y compris les jetons d&apos;autorisation
                     Google conservés sur le poste de l&apos;opérateur), les médias, l&apos;historique des publications et
                     les statistiques liés à ce compte, puis nous vous le confirmons par email.
                 </li>
@@ -56,7 +56,7 @@ const en = (
                 <li>Email <Mail /> with the subject &quot;Omniventus Studio data deletion&quot;.</li>
                 <li>Tell us which Page, account or YouTube channel is concerned.</li>
                 <li>
-                    Within 30 days, we delete the access tokens (including the Google authorization tokens kept on the
+                    Within 7 days for Google tokens and YouTube data, and within 30 days for everything else, we delete the access tokens (including the Google authorization tokens kept on the
                     operator&apos;s workstation), media, publication history and statistics linked to that account, and
                     confirm it by email.
                 </li>
