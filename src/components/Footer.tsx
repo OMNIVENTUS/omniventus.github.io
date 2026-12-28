@@ -1,9 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/config/site-config';
 
 export function Footer() {
+    // Les pages /studio ont leur propre pied de page, en cours de validation Google.
+    const isStudio = usePathname().startsWith('/studio');
+
     return (
         <footer className="py-4 text-center text-sm text-gray-400">
             <p>
@@ -19,6 +24,13 @@ export function Footer() {
                     {siteConfig.author.name}
                 </motion.a>
             </p>
+            {!isStudio && (
+                <p className="mt-2">
+                    <Link href="/actualites" className="text-blue-400 hover:text-blue-300 transition-colors">
+                        Recevoir nos actualités
+                    </Link>
+                </p>
+            )}
         </footer>
     );
 } 
