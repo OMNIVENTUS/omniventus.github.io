@@ -55,8 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectUrls,
     ...supportUrls,
     ...policyUrls,
-    ...['privacy', 'data-deletion'].map((page) => ({
-      url: `${baseUrl}/studio/${page}`,
+    ...['actualites', 'confidentialite', 'studio/privacy', 'studio/data-deletion'].map((page) => ({
+      url: `${baseUrl}/${page}`,
       lastModified: currentDate.toISOString(),
       changeFrequency: 'monthly' as ChangeFrequency,
       priority: 0.5
