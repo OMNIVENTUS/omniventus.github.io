@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { FiArrowLeft } from 'react-icons/fi';
 import { Logo } from '@/components/Logo';
 
-export function SitePage({ children }: { children: React.ReactNode }) {
+export function SitePage({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
     return (
         <div lang="fr" className="flex-grow text-white">
             <header className="sticky top-0 z-50 backdrop-blur-lg border-b border-gray-800">
@@ -13,7 +13,7 @@ export function SitePage({ children }: { children: React.ReactNode }) {
                     </Link>
                 </div>
             </header>
-            <main className="container mx-auto px-4 py-8 max-w-4xl text-gray-300 space-y-6">{children}</main>
+            <main className={`container mx-auto px-4 py-8 text-gray-300 space-y-6 ${wide ? 'max-w-6xl' : 'max-w-4xl'}`}>{children}</main>
         </div>
     );
 }
