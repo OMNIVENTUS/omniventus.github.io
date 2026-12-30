@@ -19,7 +19,7 @@ export default function Confidentialite() {
     return (
         <SitePage>
             <h1 className="text-3xl sm:text-4xl font-bold text-white">Politique de confidentialité</h1>
-            <p className="text-gray-400">Dernière mise à jour : 28 décembre 2026</p>
+            <p className="text-gray-400">Dernière mise à jour : 30 décembre 2026</p>
             <p>
                 Cette politique concerne le site omniventus.com et l&apos;envoi des actualités d&apos;Omniventus par
                 e-mail. L&apos;outil Omniventus Studio a{' '}
@@ -34,8 +34,8 @@ export default function Confidentialite() {
 
             <Section title="2. Données collectées">
                 <p>
-                    Quand vous vous inscrivez à nos actualités, nous collectons votre adresse e-mail, ainsi que la date et
-                    la preuve de votre consentement.
+                    Quand vous vous inscrivez à nos actualités, nous collectons votre adresse e-mail et la preuve de votre
+                    consentement : la date, la version du texte accepté et la page d&apos;inscription.
                 </p>
             </Section>
 
@@ -53,9 +53,15 @@ export default function Confidentialite() {
                 </p>
             </Section>
 
-            <Section title="5. Sous-traitant">
+            <Section title="5. Sous-traitants">
                 <p>
-                    Brevo (Sendinblue) héberge la liste des inscrits et envoie les e-mails pour notre compte.
+                    Google enregistre et héberge le registre des inscriptions pour notre compte, avec Google Apps Script
+                    et Google Sheets. Ce registre est privé.
+                </p>
+                <p>
+                    Brevo (Sendinblue) envoie les actualités pour notre compte. Votre adresse lui est transmise pour vous
+                    demander de confirmer votre inscription par e-mail. Vous ne recevez nos actualités qu&apos;après cette
+                    confirmation.
                 </p>
             </Section>
 

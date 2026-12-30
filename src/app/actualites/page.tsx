@@ -3,15 +3,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FiGift, FiRefreshCw, FiZap } from 'react-icons/fi';
 import { SitePage } from '@/components/SitePage';
+import { NewsletterForm } from './NewsletterForm';
 
 export const metadata: Metadata = {
     title: "Recevoir les actualités d'Omniventus",
     description: "Inscrivez-vous pour recevoir par e-mail les actualités des produits et services d'Omniventus.",
     alternates: { canonical: 'https://omniventus.com/actualites' },
 };
-
-const FORM_URL =
-    'https://2d5c1597.sibforms.com/v2/serve/MUIFAI04bX9GJsH2qxlwUSKcLWAYpkUX38YfgA1DfLPWAWB9xcxsYC2G3VFexMq-Fj__w0YNHYSpY0pLBmaxGGP1oBys77tm66Bp7vGt3MRREgkDJP3-hBxsZ46UcxDE9PellUtNGV62Y-_2OTY1ZJy4cF4X5AzIv_D7qXedEZ_W7ZFcLrHM7Kz8pZ_i_n0GrOFchPLTYlb7M_Zt';
 
 const benefits = [
     { icon: FiZap, title: 'Les lancements', text: 'Nos nouvelles applications et nos nouveaux outils, quand ils sortent.' },
@@ -60,17 +58,10 @@ export default function Actualites() {
                         ))}
                     </ul>
                     <p className="mt-8 text-sm text-gray-400">
-                        Désinscription à tout moment, depuis chaque e-mail.{' '}
-                        <Link href="/confidentialite" className="text-blue-400 hover:text-blue-300">
-                            Politique de confidentialité
-                        </Link>
+                        Désinscription à tout moment, depuis chaque e-mail.
                     </p>
                 </div>
-                <iframe
-                    src={FORM_URL}
-                    title="Formulaire d'inscription aux actualités d'Omniventus"
-                    className="mx-auto block h-[720px] w-full max-w-[540px] rounded-2xl border-0 bg-white shadow-2xl shadow-blue-500/20"
-                />
+                <NewsletterForm />
             </div>
 
             <section className="pt-8">
