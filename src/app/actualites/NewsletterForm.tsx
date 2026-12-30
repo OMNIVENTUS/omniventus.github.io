@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-// Application Web Google Apps Script, code dans newsletter.gs. Cette adresse est publique par nature.
-const SCRIPT_URL = 'https://script.google.com/macros/s/A_REMPLACER/exec';
-// A changer avec le texte de la case, et a declarer d'abord dans CONSENT_VERSIONS (newsletter.gs).
+// Application Web Google Apps Script liee au Sheet prive des inscriptions. Cette adresse est publique par nature.
+// Garder la forme /a/macros/omniventus.com/ : l'autre echoue dans un navigateur connecte a plusieurs comptes Google.
+const SCRIPT_URL =
+    'https://script.google.com/a/macros/omniventus.com/s/AKfycbxn941nUOX9b5OfbQqhSvTzRbS3N06dXGrN-Tw6zCTAUHRuvAS03ilq9h2Zcxgpn1Yi/exec';
+// A changer avec le texte de la case : c'est la preuve de ce qui a ete accepte.
 const CONSENT_TEXT_VERSION = 'actualites-v1-2026-12-30';
 
 const errors = {
@@ -43,15 +45,17 @@ export function NewsletterForm() {
                     email,
                     consent,
                     consent_text_version: CONSENT_TEXT_VERSION,
+                    source: 'omniventus.com/actualites',
                     website: data.get('website'),
                 }),
             });
             const result = await response.json();
-            if (result.status === 'success') {
+            // Meme message si deja_inscrit : ne pas reveler qu'une adresse est dans la liste.
+            if (result.ok) {
                 setStatus('success');
                 return;
             }
-            setError(result.code === 'invalid_email' ? 'email' : 'server');
+            setError(result.error === 'email_invalide' ? 'email' : 'server');
         } catch {
             setError('server');
         }
